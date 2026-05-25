@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RemitRio - Send Money / New Customer</title>
+
+  <style>
+    :root {
+      --primary: #304985;
+      --primary-light: #eef3ff;
+      --purple: #6b3dbc;
+      --orange: #ff6b1a;
+      --orange-dark: #e95b0c;
+      --border: #d6deea;
+      --text: #26345d;
+      --muted: #8b95ad;
+      --bg: #eef3f8;
+      --white: #ffffff;
+      --danger: #e43f75;
+      --success: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 13px;
+    }
+
+    .top-header {
+      height: 56px;
+      background: #ffffff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: 230px 1fr 270px;
+      align-items: center;
+      padding: 0 58px 0 50px;
+      border-bottom: 1px solid #e7ecf4;
+    }
+
+    .brand-wrap { display: flex; align-items: center; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--orange);
+      font-weight: 800;
+      font-size: 22px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      background: var(--orange);
+      color: #ffffff;
+      border-radius: 8px 8px 8px 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      font-weight: 900;
+      transform: rotate(-4deg);
+      box-shadow: 0 5px 10px rgba(255, 107, 26, 0.25);
+    }
+
+    .help {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--primary);
+      margin-left: 22px;
+    }
+
+    .head-title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      color: #8d99bd;
+      font-size: 18px;
+    }
+
+    .notice {
+      color: var(--danger);
+      font-size: 9px;
+      font-weight: 700;
+      margin-right: 16px;
+    }
+
+    .action-icon {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #ff3970;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #d9def1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #50629c;
+    }
+
+    .nav-bar {
+      height: 38px;
+      background: #ffffff;
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      display: flex;
+      align-items: stretch;
+      padding-left: 50px;
+      border-bottom: 1px solid #dde5f3;
+      box-shadow: 0 3px 10px rgba(32, 55, 106, 0.12);
+      overflow-x: auto;
+    }
+
+    .nav-item {
+      min-width: 118px;
+      padding: 0 12px;
+      border-left: 1px solid #ecf0f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: #34436e;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: #f2f5ff;
+      color: var(--primary);
+    }
+
+    .nav-item.send-money {
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--orange), #ff842e);
+      border-left: none;
+      font-weight: 800;
+      box-shadow: inset 0 -3px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-item.send-money:hover,
+    .nav-item.send-money.active {
+      background: linear-gradient(90deg, var(--orange-dark), var(--orange));
+      color: #ffffff;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      display: inline-flex;
+      color: currentColor;
+    }
+
+    .icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .page { padding: 20px 8px 34px 4px; }
+
+    .page-title {
+      font-size: 18px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+
+    .panel {
+      background: #ffffff;
+      border-radius: 7px;
+      margin-right: 8px;
+      box-shadow: 0 8px 22px rgba(79, 102, 153, 0.20);
+      padding: 30px 16px 16px;
+      min-height: 365px;
+    }
+
+    .steps {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+      margin: 0 0 32px;
+      padding: 0 10px;
+    }
+
+    .steps::before {
+      content: "";
+      position: absolute;
+      top: 17px;
+      left: 22px;
+      right: 22px;
+      height: 2px;
+      background: #c9c9c9;
+    }
+
+    .progress-line {
+      position: absolute;
+      top: 17px;
+      left: 22px;
+      height: 2px;
+      background: var(--purple);
+      width: 13%;
+      transition: width 0.3s ease;
+      z-index: 1;
+    }
+
+    .step {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #c9c9c9;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .step-circle {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 9px;
+      border-radius: 50%;
+      background: #cfcfcf;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step.active { color: var(--purple); }
+
+    .step.active .step-circle {
+      background: var(--purple);
+      box-shadow: 0 2px 8px rgba(107, 61, 188, 0.25);
+    }
+
+    .step.done .step-circle { background: var(--success); }
+
+    .form-step { display: none; }
+    .form-step.active { display: block; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .required {
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      height: 28px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #ffffff;
+      padding: 5px 9px;
+      outline: none;
+      color: #334155;
+      font-size: 12px;
+      transition: 0.2s ease;
+    }
+
+    textarea {
+      height: 64px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 2px rgba(107, 61, 188, 0.10);
+    }
+
+    .phone-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      height: 28px;
+      overflow: hidden;
+    }
+
+    .phone-wrap span {
+      width: 36px;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid #d9e2ef;
+      background: #fbfdff;
+      font-size: 15px;
+    }
+
+    .phone-wrap input {
+      border: none;
+      height: 100%;
+      box-shadow: none;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 3px;
+      height: 31px;
+      padding: 0 16px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.16);
+    }
+
+    .btn-orange { background: var(--orange); }
+    .btn-purple { background: var(--purple); }
+    .btn-gray { background: #7c859d; }
+
+    .summary-card {
+      border: 1px solid #e1e7f0;
+      border-radius: 8px;
+      background: #fbfdff;
+      padding: 18px;
+    }
+
+    .summary-card h3 {
+      color: var(--primary);
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .summary-box {
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e4eaf3;
+      padding: 12px;
+    }
+
+    .summary-box small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 5px;
+    }
+
+    .summary-box strong {
+      color: var(--primary);
+      font-size: 16px;
+    }
+
+    .success-box {
+      text-align: center;
+      padding: 35px 10px;
+    }
+
+    .success-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #16a34a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 900;
+    }
+
+    .success-box h2 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .success-box p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #111827;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      display: none;
+      z-index: 99;
+    }
+
+    .toast.show {
+      display: block;
+      animation: fadeInOut 2.5s ease forwards;
+    }
+
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateY(10px); }
+      15%, 85% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(10px); }
+    }
+
+    @media (max-width: 980px) {
+      .top-header {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        height: auto;
+        padding: 10px 15px;
+      }
+
+      .brand-wrap, .head-actions { justify-content: center; }
+      .nav-bar { padding-left: 0; }
+      .form-grid, .summary-grid { grid-template-columns: 1fr; }
+      .panel { margin-right: 0; }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 0;
+      }
+
+      .steps::before, .progress-line { display: none; }
+    }
+  
+    .add-id-card {
+      background: #ffffff;
+      border-radius: 7px;
+      box-shadow: 0 10px 24px rgba(52, 73, 130, 0.28);
+      overflow: hidden;
+      border: 1px solid #e1e7f0;
+      margin-top: 4px;
+    }
+
+    .add-id-header {
+      height: 54px;
+      background: #4654c7;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+
+    .add-id-header h2 {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .id-back-top {
+      background: #38a9f7;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      height: 37px;
+      padding: 0 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .add-id-body {
+      padding: 18px 16px 14px;
+    }
+
+    .id-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 24px;
+      row-gap: 0;
+    }
+
+    .id-full {
+      grid-column: 1 / -1;
+    }
+
+    .add-id-card label {
+      color: #24336d;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .add-id-card input,
+    .add-id-card select {
+      height: 38px;
+      border: 1px solid #cbd8ec;
+      border-radius: 5px;
+      color: #24336d;
+      font-size: 14px;
+      padding: 7px 12px;
+      background: #ffffff;
+    }
+
+    .file-control {
+      width: 100%;
+      min-height: 38px;
+      border: 1px solid #cbd8ec;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .file-control input[type="file"] {
+      height: auto;
+      border: none;
+      padding: 7px 10px;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    .add-id-footer {
+      min-height: 70px;
+      border-top: 1px solid #edf1f7;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 16px 20px;
+    }
+
+    .id-submit-btn {
+      background: #4654c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      height: 31px;
+      padding: 0 15px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .id-submit-btn:hover,
+    .id-back-top:hover {
+      filter: brightness(0.96);
+    }
+
+    .hidden-actions {
+      display: none !important;
+    }
+
+  
+    .beneficiary-card {
+      background: #ffffff;
+      border-radius: 0 0 7px 7px;
+      box-shadow: 0 10px 24px rgba(52, 73, 130, 0.24);
+      border-bottom: 1px solid #dfe7f5;
+      padding: 0 22px 26px;
+      min-height: 390px;
+    }
+
+    .beneficiary-title {
+      text-align: center;
+      color: #24386f;
+      font-size: 19px;
+      font-weight: 800;
+      padding: 22px 0 30px;
+      border-bottom: 1px solid #edf1f7;
+      margin-bottom: 34px;
+    }
+
+    .beneficiary-top-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin: 0 0 12px;
+    }
+
+    .beneficiary-back-btn {
+      background: #f72568;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      height: 38px;
+      padding: 0 22px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .beneficiary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 24px;
+      row-gap: 16px;
+    }
+
+    .beneficiary-card label {
+      color: #24386f;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .beneficiary-card input,
+    .beneficiary-card select {
+      height: 38px;
+      border: 1px solid #cbd8ec;
+      border-radius: 5px;
+      color: #24336d;
+      font-size: 14px;
+      padding: 7px 12px;
+      background: #ffffff;
+    }
+
+    .beneficiary-phone-wrap {
+      display: flex;
+      align-items: center;
+      height: 38px;
+      border: 1px solid #cbd8ec;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .beneficiary-phone-wrap span {
+      width: 48px;
+      height: 100%;
+      border-right: 1px solid #e0e8f3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      font-size: 18px;
+    }
+
+    .beneficiary-phone-wrap input {
+      border: none;
+      height: 100%;
+      box-shadow: none;
+      color: #24336d;
+    }
+
+    .beneficiary-file-control {
+      width: 100%;
+      min-height: 38px;
+      border: 1px solid #cbd8ec;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .beneficiary-file-control input[type="file"] {
+      height: auto;
+      border: none;
+      padding: 7px 10px;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    .beneficiary-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .beneficiary-submit-btn {
+      background: #4654c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      height: 37px;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .beneficiary-back-btn:hover,
+    .beneficiary-submit-btn:hover {
+      filter: brightness(0.96);
+    }
+
+    @media (max-width: 980px) {
+      .beneficiary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <header class="top-header">
+    <div class="brand-wrap">
+      <div class="brand">
+        <span class="brand-mark">R</span>
+        <span>RemitRio</span>
+      </div>
+      <div class="help">
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M18 16.5V10a6 6 0 0 0-12 0v6.5"/><path d="M6 16.5H4.5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2H6"/><path d="M18 16.5h1.5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2H18"/><path d="M13 20h2a3 3 0 0 0 3-3"/></svg>
+        </span>
+        <span>Need Help?</span>
+      </div>
+    </div>
+
+    <div class="head-title">TEST Company SL (SP-TEST)</div>
+
+    <div class="head-actions">
+      <span class="notice">Please ens</span>
+
+      <span class="action-icon">
+        <span class="count">3</span>
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5A2.5 2.5 0 1 1 12 4.5V7z"/><path d="M12 7h4.5A2.5 2.5 0 1 0 12 4.5V7z"/></svg>
+        </span>
+      </span>
+
+      <span class="action-icon">
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+        </span>
+      </span>
+
+      <span class="action-icon">
+        <span class="count">4</span>
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+        </span>
+      </span>
+
+      <span class="avatar">
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 1 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+      </span>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <a class="nav-item" onclick="selectTopNav(this)">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V21h13V10.5"/><path d="M9.5 21v-6h5v6"/></svg></span>
+      Dashboard
+    </a>
+
+    <a class="nav-item send-money active" onclick="selectTopNav(this)">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></span>
+      Send Money
+    </a>
+
+    <a class="nav-item" onclick="selectTopNav(this)">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2 3 6.5l9 4.5 9-4.5L12 2z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 17.5 12 22l9-4.5"/></svg></span>
+      New Transaction
+    </a>
+
+    <a class="nav-item" onclick="selectTopNav(this)">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2 3 6.5l9 4.5 9-4.5L12 2z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 17.5 12 22l9-4.5"/></svg></span>
+      Manage Transaction
+    </a>
+
+    <a class="nav-item" onclick="selectTopNav(this)">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="m21 8-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
+      Add Customer
+    </a>
+
+    <a class="nav-item" onclick="selectTopNav(this)">
+      <span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+      Accounts⌄
+    </a>
+
+    <a class="nav-item" onclick="selectTopNav(this)">
+      <span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+      Supports⌄
+    </a>
+  </nav>
+
+  <main class="page">
+    <h1 class="page-title">New Customer</h1>
+
+    <section class="panel">
+      <div class="steps">
+        <div class="progress-line" id="progressLine"></div>
+
+        <div class="step active">
+          <div class="step-circle"><span class="icon"><svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg></span></div>
+          Personal
+        </div>
+
+        <div class="step">
+          <div class="step-circle"><span class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4"/><path d="M7 13h3"/><path d="M14 13h3"/></svg></span></div>
+          ID Details
+        </div>
+
+        <div class="step">
+          <div class="step-circle"><span class="icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></span></div>
+          Add Beneficiary
+        </div>
+
+        <div class="step">
+          <div class="step-circle"><span class="icon"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+          Finish
+        </div>
+      </div>
+
+      <form id="customerForm">
+        <div class="form-step active" data-step="0">
+          <div class="form-grid">
+            <div class="field"><label>First Name: <span class="required">*</span></label><input type="text" name="firstName" required /></div>
+            <div class="field"><label>Last Name: <span class="required">*</span></label><input type="text" name="lastName" required /></div>
+            <div class="field"><label>Date of Birth: <span class="required">*</span></label><input type="date" name="dob" required /></div>
+            <div class="field"><label>Gender <span class="required">*</span></label><select name="gender" required><option>Male</option><option>Female</option><option>Other</option></select></div>
+            <div class="field"><label>Place of Birth <span class="required">*</span></label><input type="text" name="birthPlace" required /></div>
+            <div class="field"><label>Nationality: <span class="required">*</span></label><select name="nationality" required><option value="">--Select Nationality--</option><option>Gambian</option><option>Ghanaian</option><option>Pakistani</option><option>Senegalese</option><option>Spanish</option><option>Italian</option></select></div>
+            <div class="field"><label>Street <span class="required">*</span></label><input type="text" name="street" required /></div>
+            <div class="field"><label>House No / Name <span class="required">*</span></label><input type="text" name="houseNo" required /></div>
+            <div class="field"><label>Postal Code: <span class="required">*</span></label><input type="text" name="postalCode" required /></div>
+            <div class="field"><label>City: <span class="required">*</span></label><input type="text" name="city" required /></div>
+            <div class="field"><label>Province: <span class="required">*</span></label><input type="text" name="province" required /></div>
+            <div class="field"><label>Country: <span class="required">*</span></label><input type="text" name="country" value="Spain" required /></div>
+            <div class="field"><label>Phone/Mobile <span class="required">*</span></label><div class="phone-wrap"><span>🇪🇸</span><input type="tel" name="phone" placeholder="612 34 56 78" required /></div></div>
+            <div class="field"><label>Email:</label><input type="email" name="email" /></div>
+            <div class="field"><label>Occupation : <span class="required">*</span></label><select name="occupation" required><option value="">Select</option><option>Employee</option><option>Business Owner</option><option>Student</option><option>Self Employed</option></select></div>
+          </div>
+        </div>
+
+        <div class="form-step" data-step="1">
+          <div class="add-id-card">
+            <div class="add-id-header">
+              <h2>Add ID</h2>
+              <button type="button" class="id-back-top" onclick="prevStep()">Back</button>
+            </div>
+
+            <div class="add-id-body">
+              <div class="id-grid">
+                <div class="field">
+                  <label>ID Type</label>
+                  <select name="idType">
+                    <option>Proof of Identification</option>
+                    <option>Passport</option>
+                    <option>National ID</option>
+                    <option>Residence Permit</option>
+                    <option>Driving Licence</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label>ID Issuer Country</label>
+                  <select name="issueCountry">
+                    <option value="">- Select -</option>
+                    <option>Spain</option>
+                    <option>Italy</option>
+                    <option>Gambia</option>
+                    <option>Ghana</option>
+                    <option>Pakistan</option>
+                    <option>Senegal</option>
+                    <option>Morocco</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label>ID Detail</label>
+                  <input type="text" name="idDetail" />
+                </div>
+
+                <div class="field">
+                  <label>Document Number</label>
+                  <input type="text" name="documentNumber" />
+                </div>
+
+                <div class="field">
+                  <label>Issuance Date</label>
+                  <input type="date" name="issuanceDate" />
+                </div>
+
+                <div class="field">
+                  <label>Expiry Date</label>
+                  <input type="date" name="expiryDate" />
+                </div>
+
+                <div class="field">
+                  <label>Upload Front Image</label>
+                  <div class="file-control">
+                    <input type="file" name="frontImage" accept="image/*,.pdf" />
+                  </div>
+                </div>
+
+                <div class="field id-full">
+                  <label>Upload Back Image</label>
+                  <div class="file-control">
+                    <input type="file" name="backImage" accept="image/*,.pdf" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="add-id-footer">
+              <button type="button" class="id-submit-btn" onclick="submitIdForm()">Submit</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-step" data-step="2">
+          <div class="beneficiary-card">
+            <h2 class="beneficiary-title">Add New Beneficiary</h2>
+
+            <div class="beneficiary-top-actions">
+              <button type="button" class="beneficiary-back-btn" onclick="prevStep()">Back</button>
+            </div>
+
+            <div class="beneficiary-grid">
+              <div class="field">
+                <label>Receiving Method <span class="required">*</span></label>
+                <select name="receivingMethod" required>
+                  <option value="">- Select Payment Type -</option>
+                  <option>Bank Deposit</option>
+                  <option>Mobile Wallet</option>
+                  <option>Cash Pickup</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>First Name <span class="required">*</span></label>
+                <input type="text" name="beneficiaryFirstName" required />
+              </div>
+
+              <div class="field">
+                <label>Last Name <span class="required">*</span></label>
+                <input type="text" name="beneficiaryLastName" required />
+              </div>
+
+              <div class="field">
+                <label>DOB</label>
+                <input type="date" name="beneficiaryDob" />
+              </div>
+
+              <div class="field">
+                <label>Document</label>
+                <div class="beneficiary-file-control">
+                  <input type="file" name="beneficiaryDocument" accept="image/*,.pdf" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Document Number</label>
+                <input type="text" name="beneficiaryDocumentNumber" />
+              </div>
+
+              <div class="field">
+                <label>Country <span class="required">*</span></label>
+                <select name="beneficiaryCountry" required>
+                  <option value="">- Select Country -</option>
+                  <option>Gambia</option>
+                  <option>Ghana</option>
+                  <option>Pakistan</option>
+                  <option>Senegal</option>
+                  <option>Morocco</option>
+                  <option>Nigeria</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>City <span class="required">*</span></label>
+                <input type="text" name="beneficiaryCity" required />
+              </div>
+
+              <div class="field">
+                <label>Address</label>
+                <input type="text" name="beneficiaryAddress" />
+              </div>
+
+              <div class="field">
+                <label>Phone <span class="required">*</span></label>
+                <div class="beneficiary-phone-wrap">
+                  <span>🇬🇧⌄</span>
+                  <input type="tel" name="beneficiaryPhone" placeholder="07400 123456" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Relationship <span class="required">*</span></label>
+                <select name="beneficiaryRelationship" required>
+                  <option value="">~ SELECT ~</option>
+                  <option>Father</option>
+                  <option>Mother</option>
+                  <option>Brother</option>
+                  <option>Sister</option>
+                  <option>Spouse</option>
+                  <option>Friend</option>
+                  <option>Business Partner</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="beneficiary-footer">
+              <button type="button" class="beneficiary-submit-btn" onclick="submitBeneficiaryForm()">Submit</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-step" data-step="3">
+          <div class="success-box">
+            <div class="success-icon">✓</div>
+            <h2>Customer & Send Money Process Ready</h2>
+            <p>The customer profile, ID details, and beneficiary information have been captured successfully. You can now proceed with the Send Money transaction.</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-gray" id="prevBtn" onclick="prevStep()" style="display:none;">Back</button>
+          <button type="button" class="btn btn-orange" id="nextBtn" onclick="nextStep()">Submit</button>
+          <button type="reset" class="btn btn-purple" onclick="resetWizard()">Reset</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">Selected</div>
+
+  <script>
+    let currentStep = 0;
+    const totalSteps = 4;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function selectTopNav(el) {
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      el.classList.add('active');
+
+      if (el.textContent.trim().includes('Send Money')) {
+        document.querySelector('.page-title').textContent = 'New Customer';
+        showToast('Send Money selected');
+      } else {
+        showToast(el.textContent.trim() + ' selected');
+      }
+    }
+
+    function updateWizard() {
+      document.querySelectorAll('.form-step').forEach((step, index) => {
+        step.classList.toggle('active', index === currentStep);
+      });
+
+      document.querySelectorAll('.step').forEach((step, index) => {
+        step.classList.toggle('active', index === currentStep);
+        step.classList.toggle('done', index < currentStep);
+      });
+
+      const progressWidths = ['13%', '39%', '65%', '95%'];
+      document.getElementById('progressLine').style.width = progressWidths[currentStep];
+
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      prevBtn.style.display = currentStep === 0 ? 'none' : 'inline-block';
+
+      if (currentStep === 0) {
+        nextBtn.textContent = 'Submit';
+        nextBtn.style.display = 'inline-block';
+      } else if (currentStep === 1) {
+        // Add ID screen has its own Back and Submit buttons like the reference image.
+        nextBtn.style.display = 'none';
+        prevBtn.style.display = 'none';
+      } else if (currentStep === 2) {
+        // Beneficiary screen has its own Back and Submit buttons.
+        nextBtn.style.display = 'none';
+        prevBtn.style.display = 'none';
+      } else if (currentStep === totalSteps - 1) {
+        nextBtn.style.display = 'none';
+        prevBtn.style.display = 'inline-block';
+      } else {
+        nextBtn.textContent = 'Next';
+        nextBtn.style.display = 'inline-block';
+      }
+    }
+
+    function validateCurrentStep() {
+      const activeStep = document.querySelector('.form-step.active');
+      const requiredFields = activeStep.querySelectorAll('[required]');
+      let valid = true;
+
+      requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+          field.style.borderColor = '#e43f75';
+          valid = false;
+        } else {
+          field.style.borderColor = '#cbd5e1';
+        }
+      });
+
+      if (!valid) {
+        showToast('Please complete required fields');
+      }
+
+      return valid;
+    }
+
+    function nextStep() {
+      if (currentStep === 0 && !validateCurrentStep()) return;
+
+      if (currentStep < totalSteps - 1) {
+        currentStep++;
+        updateWizard();
+      }
+    }
+
+
+    function submitIdForm() {
+      showToast('ID details submitted');
+      if (currentStep < totalSteps - 1) {
+        currentStep++;
+        updateWizard();
+      }
+    }
+
+
+    function submitBeneficiaryForm() {
+      const beneficiaryStep = document.querySelector('.form-step[data-step="2"]');
+      const requiredFields = beneficiaryStep.querySelectorAll('[required]');
+      let valid = true;
+
+      requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+          field.style.borderColor = '#e43f75';
+          valid = false;
+        } else {
+          field.style.borderColor = '#cbd5e1';
+        }
+      });
+
+      if (!valid) {
+        showToast('Please complete beneficiary required fields');
+        return;
+      }
+
+      showToast('Beneficiary submitted');
+      currentStep = 3;
+      updateWizard();
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        updateWizard();
+      }
+    }
+
+    function resetWizard() {
+      currentStep = 0;
+      setTimeout(updateWizard, 50);
+      showToast('Form reset');
+    }
+
+    updateWizard();
+  </script>
+</body>
+</html>

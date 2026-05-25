@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IZI Topup Sidebar</title>
+  <style>
+    :root {
+      --sidebar-bg-1: #0b1233;
+      --sidebar-bg-2: #111a42;
+      --line: rgba(167, 185, 255, 0.22);
+      --text: #eef3ff;
+      --muted: #cdd5ef;
+      --purple: #6956d9;
+      --purple-2: #7b65f0;
+      --orange: #ff6a1a;
+      --orange-2: #ff7f1f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f5f7fb;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      color: var(--text);
+    }
+
+    .app {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    .sidebar {
+      width: 238px;
+      min-height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 20;
+      background: radial-gradient(circle at 20% 0%, rgba(65, 85, 180, 0.28), transparent 24%),
+                  linear-gradient(180deg, var(--sidebar-bg-1), var(--sidebar-bg-2));
+      padding: 18px 18px 28px;
+      box-shadow: 12px 0 22px rgba(0, 0, 0, 0.18);
+      overflow-y: auto;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 8px;
+    }
+
+    .collapse-mark {
+      width: 18px;
+      height: 9px;
+      border-top: 3px solid #020617;
+      border-radius: 50%;
+      margin: 0 0 18px 86px;
+      opacity: 0.9;
+    }
+
+    .dashboard {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 15px;
+      color: var(--text);
+      padding: 4px 2px 14px;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: var(--line);
+      margin: 0 2px 20px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.35px;
+      color: #ffffff;
+      margin: 0 0 12px 7px;
+      text-transform: uppercase;
+    }
+
+    .nav-group {
+      margin-bottom: 18px;
+    }
+
+    .nav-item {
+      width: 100%;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 10px 12px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      line-height: 1;
+      border-radius: 6px;
+      margin: 1px 0;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      transform: translateX(2px);
+    }
+
+    .nav-item.active-purple {
+      min-height: 40px;
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--purple-2), var(--purple));
+      box-shadow: 0 0 15px rgba(123, 101, 240, 0.62);
+      margin-bottom: 8px;
+    }
+
+    .nav-item.active-orange {
+      min-height: 40px;
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--orange-2), var(--orange));
+      box-shadow: 0 0 15px rgba(255, 106, 26, 0.48);
+      margin-bottom: 8px;
+    }
+
+    .nav-item .label {
+      white-space: nowrap;
+    }
+
+    .nav-item .chevron {
+      margin-left: auto;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .badge {
+      font-size: 9px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(90deg, #7d6bf2, #8f7cff);
+      padding: 4px 7px;
+      border-radius: 999px;
+      margin-left: 2px;
+      box-shadow: 0 2px 8px rgba(142, 124, 255, 0.35);
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      display: inline-flex;
+      color: currentColor;
+    }
+
+    .icon svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .content {
+      flex: 1;
+      margin-left: 238px;
+      padding: 35px;
+      color: #172033;
+    }
+
+    .content-card {
+      max-width: 720px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 15px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    .content-card h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .content-card p {
+      color: #667085;
+      line-height: 1.6;
+    }
+
+    .mobile-toggle {
+      display: none;
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      border: none;
+      border-radius: 10px;
+      background: #111a42;
+      color: #ffffff;
+      padding: 10px 13px;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .submenu {
+      display: none;
+      margin: -2px 0 7px 42px;
+      color: #b9c3ea;
+      font-size: 12px;
+    }
+
+    .submenu.show {
+      display: block;
+    }
+
+    .submenu a {
+      display: block;
+      color: #b9c3ea;
+      text-decoration: none;
+      padding: 6px 0;
+    }
+
+    .submenu a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: block;
+      }
+
+      .sidebar {
+        left: -260px;
+        top: 0;
+        z-index: 20;
+        transition: left 0.25s ease;
+      }
+
+      .sidebar.open {
+        left: 0;
+      }
+
+      .content {
+        margin-left: 0;
+        padding: 76px 18px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="mobile-toggle" onclick="toggleSidebar()">☰ Menu</button>
+
+  <main class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="collapse-mark"></div>
+
+      <div class="dashboard">
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V21h13V10.5"/><path d="M9.5 21v-6h5v6"/></svg>
+        </span>
+        <span>Dashboard</span>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <section class="nav-group">
+        <h3 class="section-title">Topups</h3>
+
+        <a class="nav-item active-purple" data-title="Send Topup">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          </span>
+          <span class="label">Send Topup</span>
+        </a>
+
+        <a class="nav-item active-orange" href="registration.html" title="Open Send Money Registration">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          </span>
+          <span class="label">Send Money</span>
+        </a>
+
+        <a class="nav-item" data-title="National Topup">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          </span>
+          <span class="label">National Topup</span>
+        </a>
+
+        <a class="nav-item" data-title="Bill Payments">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          </span>
+          <span class="label">Bill Payments</span>
+          <span class="badge">UPDATE</span>
+        </a>
+
+        <a class="nav-item" data-title="Calling Cards">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          </span>
+          <span class="label">Calling Cards</span>
+        </a>
+
+        <a class="nav-item" data-title="Shop Amazon">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 8.5H8L6 3H3"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+          </span>
+          <span class="label">Shop Amazon</span>
+        </a>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <section class="nav-group">
+        <a class="nav-item" data-title="Orders">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          </span>
+          <span class="label">Orders</span>
+        </a>
+
+        <a class="nav-item" onclick="toggleSubmenu(event)">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          </span>
+          <span class="label">Failed Order</span>
+          <span class="chevron">›</span>
+        </a>
+        <div class="submenu" id="failedSubmenu">
+          <a href="#">Pending Review</a>
+          <a href="#">Refund Required</a>
+        </div>
+
+        <a class="nav-item" data-title="One Click">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/><circle cx="12" cy="12" r="9"/></svg>
+          </span>
+          <span class="label">One Click</span>
+        </a>
+
+        <a class="nav-item" data-title="Wallet">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>
+          </span>
+          <span class="label">Wallet</span>
+        </a>
+
+        <a class="nav-item" data-title="Promotions">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6"/><path d="M12 15v6"/><path d="M3 12h6"/><path d="M15 12h6"/></svg>
+          </span>
+          <span class="label">Promotions</span>
+        </a>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <section class="nav-group">
+        <h3 class="section-title">Payments</h3>
+        <a class="nav-item" data-title="Payments">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="1"/><circle cx="12" cy="12" r="2"/><path d="M6 10v4"/><path d="M18 10v4"/></svg>
+          </span>
+          <span class="label">Payments</span>
+        </a>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <section class="nav-group">
+        <h3 class="section-title">Invoice</h3>
+        <a class="nav-item" data-title="Sales Invoice">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          </span>
+          <span class="label">Sales Invoice</span>
+        </a>
+      </section>
+
+      <div class="section-divider"></div>
+
+      <section class="nav-group">
+        <h3 class="section-title">Notifications</h3>
+        <a class="nav-item" data-title="Activities">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M6 4v16"/><path d="M18 4v16"/><circle cx="6" cy="7" r="2"/><circle cx="18" cy="17" r="2"/><path d="M8 7h4v10h4"/></svg>
+          </span>
+          <span class="label">Activities</span>
+        </a>
+      </section>
+
+      <section class="nav-group">
+        <h3 class="section-title">API Doc</h3>
+        <a class="nav-item" data-title="FAQ">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4.5 1.8c-.8.7-1.5 1.2-1.5 2.7"/><path d="M12 17h.01"/></svg>
+          </span>
+          <span class="label">FAQ</span>
+        </a>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div class="content-card">
+        <h1>Sidebar Preview</h1>
+        <p>Click <b>Send Money</b> from the left menu to open the customer registration page.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function toggleSubmenu(event) {
+      event.preventDefault();
+      document.getElementById('failedSubmenu').classList.toggle('show');
+    }
+
+    document.querySelectorAll('.nav-item[data-title]').forEach(function(item) {
+      item.addEventListener('click', function(event) {
+        event.preventDefault();
+
+        document.querySelectorAll('.nav-item').forEach(function(link) {
+          if (!link.classList.contains('active-orange')) {
+            link.classList.remove('active-purple');
+          }
+        });
+
+        if (!item.classList.contains('active-orange')) {
+          item.classList.add('active-purple');
+        }
+
+        const title = item.getAttribute('data-title');
+        const heading = document.querySelector('.content-card h1');
+        const paragraph = document.querySelector('.content-card p');
+
+        heading.textContent = title;
+        paragraph.innerHTML = 'You selected <b>' + title + '</b> from the sidebar navigation.';
+      });
+    });
+  </script>
+</body>
+</html>
